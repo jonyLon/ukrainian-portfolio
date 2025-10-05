@@ -1,0 +1,684 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CreativeFlow - Творчі рішення</title>
+    <style>
+        /* Кольорова схема: яскрава контрастна палітра */
+        :root {
+            --electric-purple: #8b5cf6;
+            --bright-pink: #ec4899;
+            --vibrant-orange: #f97316;
+            --neon-cyan: #06b6d4;
+            --lime-green: #84cc16;
+            --deep-violet: #5b21b6;
+            --charcoal: #1f2937;
+            --light-gray: #f9fafb;
+            --white: #ffffff;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', system-ui, sans-serif;
+            line-height: 1.6;
+            color: var(--charcoal);
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        /* CSS Декоративне дерево №2 */
+        .tree-decorative {
+            position: fixed;
+            top: 10%;
+            left: -50px;
+            width: 200px;
+            height: 300px;
+            opacity: 0.6;
+            z-index: 5;
+            animation: sway 8s ease-in-out infinite;
+        }
+
+        .tree-decorative .trunk {
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            width: 20px;
+            height: 120px;
+            background: linear-gradient(to top, var(--charcoal), #6b7280);
+            transform: translateX(-50%);
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+        }
+
+        .tree-decorative .crown {
+            position: absolute;
+            bottom: 100px;
+            left: 50%;
+            width: 140px;
+            height: 140px;
+            background: conic-gradient(
+                var(--electric-purple) 0deg,
+                var(--bright-pink) 60deg,
+                var(--vibrant-orange) 120deg,
+                var(--neon-cyan) 180deg,
+                var(--lime-green) 240deg,
+                var(--electric-purple) 360deg
+            );
+            transform: translateX(-50%);
+            border-radius: 50%;
+            animation: rainbow-spin 15s linear infinite;
+            filter: blur(0.5px);
+        }
+
+        .tree-decorative .leaves {
+            position: absolute;
+            width: 25px;
+            height: 25px;
+            border-radius: 50%;
+            animation: float-leaves 4s ease-in-out infinite;
+        }
+
+        .tree-decorative .leaf-1 {
+            top: 20%;
+            left: 15%;
+            background: var(--lime-green);
+            animation-delay: -1s;
+        }
+
+        .tree-decorative .leaf-2 {
+            top: 30%;
+            right: 20%;
+            background: var(--neon-cyan);
+            animation-delay: -2.5s;
+        }
+
+        .tree-decorative .leaf-3 {
+            top: 45%;
+            left: 10%;
+            background: var(--bright-pink);
+            animation-delay: -4s;
+        }
+
+        .tree-decorative .leaf-4 {
+            top: 35%;
+            right: 10%;
+            background: var(--vibrant-orange);
+            animation-delay: -0.5s;
+        }
+
+        .tree-decorative .leaf-5 {
+            top: 50%;
+            left: 75%;
+            background: var(--electric-purple);
+            animation-delay: -3s;
+        }
+
+        @keyframes sway {
+            0%, 100% { transform: rotate(-2deg); }
+            50% { transform: rotate(2deg); }
+        }
+
+        @keyframes rainbow-spin {
+            from { transform: translateX(-50%) rotate(0deg); }
+            to { transform: translateX(-50%) rotate(360deg); }
+        }
+
+        @keyframes float-leaves {
+            0%, 100% { transform: translateY(0px) scale(1); opacity: 0.8; }
+            25% { transform: translateY(-15px) scale(1.1); opacity: 1; }
+            50% { transform: translateY(-25px) scale(0.9); opacity: 0.9; }
+            75% { transform: translateY(-10px) scale(1.05); opacity: 1; }
+        }
+
+        /* Hero секція */
+        .hero {
+            min-height: 100vh;
+            background: linear-gradient(135deg, var(--electric-purple), var(--bright-pink), var(--vibrant-orange));
+            background-size: 300% 300%;
+            animation: gradient-shift 10s ease infinite;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: var(--white);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg width="60" height="60" viewBox="0 0 60 60" xmlns="http://www.w3.org/2000/svg"><g fill="none" fill-rule="evenodd"><g fill="%23ffffff" fill-opacity="0.1"><circle cx="30" cy="30" r="4"/></g></svg>') repeat;
+            animation: float-pattern 20s linear infinite;
+        }
+
+        @keyframes gradient-shift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        @keyframes float-pattern {
+            from { transform: translateY(0px); }
+            to { transform: translateY(-60px); }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 10;
+            max-width: 800px;
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            font-weight: 900;
+            margin-bottom: 1.5rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            animation: pulse-text 3s ease-in-out infinite;
+        }
+
+        @keyframes pulse-text {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .hero .subtitle {
+            font-size: 1.5rem;
+            margin-bottom: 2rem;
+            opacity: 0.95;
+            font-weight: 300;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 1.5rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 3rem;
+        }
+
+        .cta-primary, .cta-secondary {
+            padding: 1rem 2.5rem;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.23, 1, 0.320, 1);
+            text-decoration: none;
+            display: inline-block;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta-primary {
+            background: var(--white);
+            color: var(--electric-purple);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .cta-primary:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            color: var(--deep-violet);
+        }
+
+        .cta-secondary {
+            background: transparent;
+            color: var(--white);
+            border: 2px solid var(--white);
+        }
+
+        .cta-secondary:hover {
+            background: var(--white);
+            color: var(--electric-purple);
+            transform: translateY(-5px);
+        }
+
+        /* Переваги */
+        .features {
+            padding: 6rem 0;
+            background: var(--light-gray);
+        }
+
+        .features h2 {
+            text-align: center;
+            font-size: 3rem;
+            margin-bottom: 3rem;
+            background: linear-gradient(45deg, var(--electric-purple), var(--bright-pink));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 3rem;
+            margin-top: 4rem;
+        }
+
+        .feature-card {
+            background: var(--white);
+            padding: 3rem;
+            border-radius: 25px;
+            text-align: center;
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+        }
+
+        .feature-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, 
+                transparent, 
+                rgba(139, 92, 246, 0.1), 
+                transparent
+            );
+            transition: left 0.6s ease;
+        }
+
+        .feature-card:hover::before {
+            left: 100%;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-15px) rotate(-2deg);
+            box-shadow: 0 25px 60px rgba(139, 92, 246, 0.2);
+        }
+
+        .feature-icon {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto 1.5rem;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            position: relative;
+        }
+
+        .feature-card:nth-child(1) .feature-icon {
+            background: linear-gradient(135deg, var(--electric-purple), var(--bright-pink));
+        }
+
+        .feature-card:nth-child(2) .feature-icon {
+            background: linear-gradient(135deg, var(--bright-pink), var(--vibrant-orange));
+        }
+
+        .feature-card:nth-child(3) .feature-icon {
+            background: linear-gradient(135deg, var(--vibrant-orange), var(--neon-cyan));
+        }
+
+        .feature-card:nth-child(4) .feature-icon {
+            background: linear-gradient(135deg, var(--neon-cyan), var(--lime-green));
+        }
+
+        .feature-card h3 {
+            font-size: 1.8rem;
+            margin-bottom: 1.5rem;
+            color: var(--charcoal);
+        }
+
+        .feature-card p {
+            color: #6b7280;
+            line-height: 1.8;
+            font-size: 1.1rem;
+        }
+
+        /* CTA секція */
+        .cta-section {
+            padding: 6rem 0;
+            background: linear-gradient(135deg, var(--deep-violet), var(--electric-purple));
+            color: var(--white);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta-section::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 1px, transparent 1px);
+            background-size: 50px 50px;
+            animation: move-stars 30s linear infinite;
+        }
+
+        @keyframes move-stars {
+            from { transform: translate(0, 0); }
+            to { transform: translate(-50px, -50px); }
+        }
+
+        .cta-section .container {
+            position: relative;
+            z-index: 2;
+        }
+
+        .cta-section h2 {
+            font-size: 3.5rem;
+            margin-bottom: 1.5rem;
+            font-weight: 800;
+        }
+
+        .cta-section p {
+            font-size: 1.3rem;
+            margin-bottom: 3rem;
+            opacity: 0.9;
+        }
+
+        .final-cta {
+            background: var(--white);
+            color: var(--deep-violet);
+            padding: 1.5rem 3rem;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.2rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            text-decoration: none;
+            display: inline-block;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .final-cta:hover {
+            transform: translateY(-8px) scale(1.1);
+            box-shadow: 0 25px 60px rgba(0,0,0,0.3);
+            background: var(--lime-green);
+            color: var(--white);
+        }
+
+        /* Статистика */
+        .stats {
+            padding: 4rem 0;
+            background: var(--white);
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            text-align: center;
+        }
+
+        .stat-item {
+            padding: 2rem;
+        }
+
+        .stat-number {
+            font-size: 3.5rem;
+            font-weight: 900;
+            background: linear-gradient(45deg, var(--bright-pink), var(--vibrant-orange));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            display: block;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            font-size: 1.1rem;
+            color: var(--charcoal);
+            font-weight: 600;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.5rem; }
+            .hero .subtitle { font-size: 1.2rem; }
+            .cta-buttons { flex-direction: column; align-items: center; }
+            .features h2 { font-size: 2rem; }
+            .cta-section h2 { font-size: 2.5rem; }
+            .tree-decorative { display: none; }
+            
+            .features-grid {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+            
+            .feature-card {
+                padding: 2rem;
+            }
+        }
+
+        /* Прелоадер */
+        .preloader {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, var(--electric-purple), var(--bright-pink));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+            animation: fadeOut 1s ease 2s forwards;
+        }
+
+        .loader {
+            width: 60px;
+            height: 60px;
+            border: 4px solid rgba(255,255,255,0.3);
+            border-top: 4px solid var(--white);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        @keyframes fadeOut {
+            to { 
+                opacity: 0;
+                visibility: hidden;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Прелоадер -->
+    <div class="preloader">
+        <div class="loader"></div>
+    </div>
+
+    <!-- Декоративне CSS дерево -->
+    <div class="tree-decorative">
+        <div class="trunk"></div>
+        <div class="crown"></div>
+        <div class="leaves leaf-1"></div>
+        <div class="leaves leaf-2"></div>
+        <div class="leaves leaf-3"></div>
+        <div class="leaves leaf-4"></div>
+        <div class="leaves leaf-5"></div>
+    </div>
+
+    <!-- Hero секція -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1>CreativeFlow</h1>
+                <p class="subtitle">Трансформуємо ваші ідеї у реальність</p>
+                <div class="cta-buttons">
+                    <a href="#features" class="cta-primary">Почати проект</a>
+                    <a href="#stats" class="cta-secondary">Дізнатися більше</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Переваги -->
+    <section class="features" id="features">
+        <div class="container">
+            <h2>Чому обирають нас?</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">🚀</div>
+                    <h3>Швидкість</h3>
+                    <p>Ми реалізовуємо проекти в найкоротші терміни без втрати якості. Наша команда працює за принципами Agile для максимальної ефективності.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">✨</div>
+                    <h3>Креативність</h3>
+                    <p>Унікальний підхід до кожного проекту. Ми створюємо рішення, які виділяють ваш бренд серед конкурентів та запам'ятовуються клієнтам.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🎯</div>
+                    <h3>Точність</h3>
+                    <p>Кожна деталь має значення. Ми ретельно опрацьовуємо кожен елемент проекту для досягнення ідеального результату.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">💪</div>
+                    <h3>Надійність</h3>
+                    <p>Довіра клієнтів - наш головний актив. Ми гарантуємо стабільну роботу та постійну підтримку всіх наших проектів.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Статистика -->
+    <section class="stats" id="stats">
+        <div class="container">
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <span class="stat-number">200+</span>
+                    <span class="stat-label">Щасливих клієнтів</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number">500+</span>
+                    <span class="stat-label">Проектів</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number">99%</span>
+                    <span class="stat-label">Задоволення</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number">24/7</span>
+                    <span class="stat-label">Підтримка</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA секція -->
+    <section class="cta-section">
+        <div class="container">
+            <h2>Готові розпочати?</h2>
+            <p>Приєднуйтесь до сотень задоволених клієнтів та перетворіть свої ідеї на успішний бізнес</p>
+            <a href="mailto:hello@creativeflow.ua" class="final-cta">Зв'язатися з нами</a>
+        </div>
+    </section>
+
+    <script>
+        // Smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Animate numbers when they come into view
+        const animateNumbers = () => {
+            const numberElements = document.querySelectorAll('.stat-number');
+            
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const target = entry.target;
+                        const text = target.textContent;
+                        const number = parseInt(text);
+                        
+                        if (!isNaN(number)) {
+                            let current = 0;
+                            const increment = number / 50;
+                            const timer = setInterval(() => {
+                                current += increment;
+                                if (current >= number) {
+                                    target.textContent = text;
+                                    clearInterval(timer);
+                                } else {
+                                    target.textContent = Math.floor(current) + text.replace(/\d+/, '');
+                                }
+                            }, 50);
+                        }
+                        observer.unobserve(target);
+                    }
+                });
+            }, { threshold: 0.5 });
+            
+            numberElements.forEach(el => observer.observe(el));
+        };
+
+        // Start animations when page loads
+        document.addEventListener('DOMContentLoaded', () => {
+            setTimeout(animateNumbers, 2500);
+            
+            // Add scroll animations
+            const cards = document.querySelectorAll('.feature-card');
+            const cardObserver = new IntersectionObserver((entries) => {
+                entries.forEach((entry, index) => {
+                    if (entry.isIntersecting) {
+                        setTimeout(() => {
+                            entry.target.style.opacity = '1';
+                            entry.target.style.transform = 'translateY(0)';
+                        }, index * 200);
+                    }
+                });
+            }, { threshold: 0.2 });
+            
+            cards.forEach(card => {
+                card.style.opacity = '0';
+                card.style.transform = 'translateY(50px)';
+                card.style.transition = 'all 0.6s ease';
+                cardObserver.observe(card);
+            });
+        });
+
+        // Parallax effect for tree
+        window.addEventListener('scroll', () => {
+            const scrolled = window.pageYOffset;
+            const tree = document.querySelector('.tree-decorative');
+            if (tree) {
+                tree.style.transform = `translateY(${scrolled * 0.5}px)`;
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,821 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EcoContact - Зв'яжіться з нами</title>
+    <style>
+        /* Земляна природна кольорова схема */
+        :root {
+            --forest-green: #355e3b;
+            --moss-green: #8fbc8f;
+            --earth-brown: #8b4513;
+            --clay-orange: #cc7722;
+            --sand-beige: #f5deb3;
+            --stone-gray: #696969;
+            --bark-brown: #654321;
+            --leaf-green: #228b22;
+            --sky-blue: #87ceeb;
+            --cream-white: #fefefe;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Trebuchet MS', 'Arial', sans-serif;
+            background: linear-gradient(135deg, var(--sand-beige), var(--moss-green));
+            min-height: 100vh;
+            padding: 2rem;
+            line-height: 1.6;
+        }
+
+        /* Органічне CSS дерево №5 */
+        .tree-organic {
+            position: fixed;
+            top: 5%;
+            right: 5%;
+            width: 180px;
+            height: 250px;
+            opacity: 0.6;
+            z-index: 5;
+            animation: tree-breathe 8s ease-in-out infinite;
+        }
+
+        .tree-organic .root-system {
+            position: absolute;
+            bottom: -20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 120px;
+            height: 40px;
+        }
+
+        .tree-organic .root {
+            position: absolute;
+            height: 3px;
+            background: var(--bark-brown);
+            border-radius: 2px;
+            opacity: 0.7;
+        }
+
+        .tree-organic .root-1 {
+            width: 40px;
+            bottom: 0;
+            left: 20px;
+            transform: rotate(-15deg);
+        }
+
+        .tree-organic .root-2 {
+            width: 35px;
+            bottom: 0;
+            right: 20px;
+            transform: rotate(15deg);
+        }
+
+        .tree-organic .root-3 {
+            width: 25px;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .tree-organic .trunk {
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            width: 18px;
+            height: 100px;
+            background: linear-gradient(to top, var(--bark-brown), var(--earth-brown));
+            transform: translateX(-50%);
+            border-radius: 9px;
+            box-shadow: inset 2px 0 4px rgba(0,0,0,0.2);
+        }
+
+        .tree-organic .trunk::before {
+            content: '';
+            position: absolute;
+            top: 20px;
+            left: -3px;
+            width: 8px;
+            height: 15px;
+            background: var(--earth-brown);
+            border-radius: 4px;
+            opacity: 0.8;
+        }
+
+        .tree-organic .trunk::after {
+            content: '';
+            position: absolute;
+            top: 50px;
+            right: -4px;
+            width: 10px;
+            height: 12px;
+            background: var(--earth-brown);
+            border-radius: 5px;
+            opacity: 0.8;
+        }
+
+        .tree-organic .canopy {
+            position: absolute;
+            bottom: 80px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 140px;
+            height: 120px;
+        }
+
+        .tree-organic .branch {
+            position: absolute;
+            background: var(--earth-brown);
+            border-radius: 50px;
+            animation: branch-sway 6s ease-in-out infinite;
+        }
+
+        .tree-organic .branch-1 {
+            width: 60px;
+            height: 8px;
+            top: 40px;
+            left: 20px;
+            transform: rotate(-25deg);
+            animation-delay: -1s;
+        }
+
+        .tree-organic .branch-2 {
+            width: 70px;
+            height: 8px;
+            top: 30px;
+            right: 15px;
+            transform: rotate(20deg);
+            animation-delay: -2s;
+        }
+
+        .tree-organic .branch-3 {
+            width: 50px;
+            height: 6px;
+            top: 20px;
+            left: 30px;
+            transform: rotate(-10deg);
+            animation-delay: -3s;
+        }
+
+        .tree-organic .leaves {
+            position: absolute;
+            border-radius: 50%;
+            animation: leaf-dance 5s ease-in-out infinite;
+        }
+
+        .tree-organic .leaf-cluster-1 {
+            width: 80px;
+            height: 70px;
+            background: radial-gradient(ellipse, var(--leaf-green), var(--forest-green));
+            top: 10px;
+            left: 10px;
+            animation-delay: -0.5s;
+        }
+
+        .tree-organic .leaf-cluster-2 {
+            width: 90px;
+            height: 80px;
+            background: radial-gradient(ellipse, var(--moss-green), var(--forest-green));
+            top: 20px;
+            right: 5px;
+            animation-delay: -1.5s;
+        }
+
+        .tree-organic .leaf-cluster-3 {
+            width: 70px;
+            height: 60px;
+            background: radial-gradient(ellipse, var(--leaf-green), var(--moss-green));
+            top: 5px;
+            left: 50%;
+            transform: translateX(-50%);
+            animation-delay: -2.5s;
+        }
+
+        .tree-organic .birds {
+            position: absolute;
+            top: -20px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 1.2rem;
+            color: var(--stone-gray);
+            animation: birds-fly 10s ease-in-out infinite;
+        }
+
+        @keyframes tree-breathe {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.02); }
+        }
+
+        @keyframes branch-sway {
+            0%, 100% { transform: rotate(var(--rotation)) translateY(0); }
+            50% { transform: rotate(var(--rotation)) translateY(-3px); }
+        }
+
+        @keyframes leaf-dance {
+            0%, 100% { transform: rotate(-2deg) scale(1); }
+            25% { transform: rotate(1deg) scale(1.02); }
+            50% { transform: rotate(2deg) scale(0.98); }
+            75% { transform: rotate(-1deg) scale(1.01); }
+        }
+
+        @keyframes birds-fly {
+            0%, 100% { transform: translateX(-50%) translateY(0); opacity: 0.8; }
+            25% { transform: translateX(-40%) translateY(-10px); opacity: 1; }
+            50% { transform: translateX(-60%) translateY(-5px); opacity: 0.9; }
+            75% { transform: translateX(-45%) translateY(-15px); opacity: 1; }
+        }
+
+        /* Основний контейнер */
+        .contact-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: start;
+        }
+
+        /* Інформаційна секція */
+        .contact-info {
+            background: var(--cream-white);
+            padding: 3rem;
+            border-radius: 25px;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .contact-info::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle, var(--moss-green) 20%, transparent 70%);
+            opacity: 0.1;
+            animation: info-glow 12s linear infinite;
+        }
+
+        @keyframes info-glow {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .contact-info h1 {
+            font-size: 2.5rem;
+            color: var(--forest-green);
+            margin-bottom: 1.5rem;
+            position: relative;
+            z-index: 2;
+        }
+
+        .contact-info p {
+            color: var(--stone-gray);
+            margin-bottom: 2rem;
+            font-size: 1.1rem;
+            line-height: 1.8;
+            position: relative;
+            z-index: 2;
+        }
+
+        .contact-details {
+            position: relative;
+            z-index: 2;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+            padding: 1rem;
+            background: rgba(143, 188, 143, 0.1);
+            border-radius: 15px;
+            transition: all 0.3s ease;
+        }
+
+        .contact-item:hover {
+            background: rgba(143, 188, 143, 0.2);
+            transform: translateX(10px);
+        }
+
+        .contact-icon {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, var(--moss-green), var(--leaf-green));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            color: var(--cream-white);
+            flex-shrink: 0;
+        }
+
+        .contact-text h3 {
+            color: var(--forest-green);
+            margin-bottom: 0.25rem;
+        }
+
+        .contact-text p {
+            color: var(--stone-gray);
+            margin: 0;
+        }
+
+        /* Форма */
+        .contact-form {
+            background: var(--cream-white);
+            padding: 3rem;
+            border-radius: 25px;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.1);
+            position: relative;
+        }
+
+        .form-header {
+            text-align: center;
+            margin-bottom: 2.5rem;
+        }
+
+        .form-header h2 {
+            font-size: 2rem;
+            color: var(--forest-green);
+            margin-bottom: 1rem;
+        }
+
+        .form-header p {
+            color: var(--stone-gray);
+        }
+
+        .form-group {
+            margin-bottom: 2rem;
+            position: relative;
+        }
+
+        .form-group label {
+            display: block;
+            color: var(--forest-green);
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 1rem 1.5rem;
+            border: 2px solid var(--moss-green);
+            border-radius: 15px;
+            font-size: 1rem;
+            background: rgba(245, 222, 179, 0.3);
+            transition: all 0.3s ease;
+            font-family: inherit;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: var(--leaf-green);
+            background: var(--cream-white);
+            box-shadow: 0 0 0 3px rgba(34, 139, 34, 0.1);
+            transform: translateY(-2px);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 1.5rem;
+            background: linear-gradient(135deg, var(--leaf-green), var(--forest-green));
+            color: var(--cream-white);
+            border: none;
+            border-radius: 15px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(34, 139, 34, 0.3);
+        }
+
+        .submit-btn:active {
+            transform: translateY(-2px);
+        }
+
+        .submit-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: left 0.6s ease;
+        }
+
+        .submit-btn:hover::before {
+            left: 100%;
+        }
+
+        /* Повідомлення про статус */
+        .form-status {
+            margin-top: 1rem;
+            padding: 1rem;
+            border-radius: 10px;
+            text-align: center;
+            font-weight: 600;
+            display: none;
+        }
+
+        .form-status.success {
+            background: rgba(34, 139, 34, 0.1);
+            color: var(--leaf-green);
+            border: 2px solid var(--leaf-green);
+        }
+
+        .form-status.error {
+            background: rgba(204, 119, 34, 0.1);
+            color: var(--clay-orange);
+            border: 2px solid var(--clay-orange);
+        }
+
+        /* Responsive */
+        @media (max-width: 968px) {
+            .contact-container {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .tree-organic {
+                width: 120px;
+                height: 170px;
+                top: 20px;
+                right: 20px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            body {
+                padding: 1rem;
+            }
+
+            .contact-info,
+            .contact-form {
+                padding: 2rem;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+
+            .contact-info h1 {
+                font-size: 2rem;
+            }
+
+            .tree-organic {
+                display: none;
+            }
+        }
+
+        /* Анімації */
+        .contact-info,
+        .contact-form {
+            animation: slideInUp 0.8s ease-out;
+        }
+
+        .contact-form {
+            animation-delay: 0.2s;
+        }
+
+        @keyframes slideInUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Валідація форми */
+        .form-group.error input,
+        .form-group.error textarea,
+        .form-group.error select {
+            border-color: var(--clay-orange);
+            background: rgba(204, 119, 34, 0.1);
+        }
+
+        .error-message {
+            color: var(--clay-orange);
+            font-size: 0.9rem;
+            margin-top: 0.5rem;
+            display: none;
+        }
+
+        .form-group.error .error-message {
+            display: block;
+        }
+    </style>
+</head>
+<body>
+    <!-- Органічне CSS дерево -->
+    <div class="tree-organic">
+        <div class="root-system">
+            <div class="root root-1"></div>
+            <div class="root root-2"></div>
+            <div class="root root-3"></div>
+        </div>
+        <div class="trunk"></div>
+        <div class="canopy">
+            <div class="branch branch-1" style="--rotation: -25deg;"></div>
+            <div class="branch branch-2" style="--rotation: 20deg;"></div>
+            <div class="branch branch-3" style="--rotation: -10deg;"></div>
+            <div class="leaves leaf-cluster-1"></div>
+            <div class="leaves leaf-cluster-2"></div>
+            <div class="leaves leaf-cluster-3"></div>
+        </div>
+        <div class="birds">🕊️</div>
+    </div>
+
+    <main class="contact-container">
+        <!-- Контактна інформація -->
+        <section class="contact-info">
+            <h1>Зв'яжіться з нами</h1>
+            <p>
+                Ми завжди раді почути від вас! Будь то питання про наші екологічні продукти, 
+                пропозиції щодо співпраці або просто бажання поділитися думками - ми готові до спілкування.
+            </p>
+
+            <div class="contact-details">
+                <div class="contact-item">
+                    <div class="contact-icon">📧</div>
+                    <div class="contact-text">
+                        <h3>Email</h3>
+                        <p>hello@ecocontact.ua</p>
+                    </div>
+                </div>
+
+                <div class="contact-item">
+                    <div class="contact-icon">📞</div>
+                    <div class="contact-text">
+                        <h3>Телефон</h3>
+                        <p>+380 44 123 4567</p>
+                    </div>
+                </div>
+
+                <div class="contact-item">
+                    <div class="contact-icon">📍</div>
+                    <div class="contact-text">
+                        <h3>Адреса</h3>
+                        <p>вул. Екологічна, 25<br>Київ, Україна</p>
+                    </div>
+                </div>
+
+                <div class="contact-item">
+                    <div class="contact-icon">🕐</div>
+                    <div class="contact-text">
+                        <h3>Режим роботи</h3>
+                        <p>Пн-Пт: 9:00-18:00<br>Сб-Нд: 10:00-16:00</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Форма контактів -->
+        <section class="contact-form">
+            <div class="form-header">
+                <h2>Напишіть нам</h2>
+                <p>Заповніть форму нижче і ми зв'яжемося з вами найближчим часом</p>
+            </div>
+
+            <form id="contactForm" novalidate>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="firstName">Ім'я *</label>
+                        <input type="text" id="firstName" name="firstName" required>
+                        <div class="error-message">Будь ласка, введіть ваше ім'я</div>
+                    </div>
+                    <div class="form-group">
+                        <label for="lastName">Прізвище *</label>
+                        <input type="text" id="lastName" name="lastName" required>
+                        <div class="error-message">Будь ласка, введіть ваше прізвище</div>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="email">Email *</label>
+                        <input type="email" id="email" name="email" required>
+                        <div class="error-message">Будь ласка, введіть правильну email адресу</div>
+                    </div>
+                    <div class="form-group">
+                        <label for="phone">Телефон</label>
+                        <input type="tel" id="phone" name="phone">
+                        <div class="error-message">Будь ласка, введіть правильний номер телефону</div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="subject">Тема звернення *</label>
+                    <select id="subject" name="subject" required>
+                        <option value="">Оберіть тему</option>
+                        <option value="general">Загальне запитання</option>
+                        <option value="product">Питання про продукт</option>
+                        <option value="partnership">Співпраця</option>
+                        <option value="complaint">Скарга</option>
+                        <option value="other">Інше</option>
+                    </select>
+                    <div class="error-message">Будь ласка, оберіть тему звернення</div>
+                </div>
+
+                <div class="form-group">
+                    <label for="message">Повідомлення *</label>
+                    <textarea id="message" name="message" placeholder="Розкажіть нам детальніше..." required></textarea>
+                    <div class="error-message">Будь ласка, введіть ваше повідомлення</div>
+                </div>
+
+                <button type="submit" class="submit-btn">
+                    Відправити повідомлення
+                </button>
+
+                <div class="form-status" id="formStatus"></div>
+            </form>
+        </section>
+    </main>
+
+    <script>
+        // Валідація форми
+        const form = document.getElementById('contactForm');
+        const formStatus = document.getElementById('formStatus');
+
+        // Функції валідації
+        const validators = {
+            required: (value) => value.trim() !== '',
+            email: (value) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value),
+            phone: (value) => !value || /^[\+]?[0-9\s\-\(\)]+$/.test(value)
+        };
+
+        // Валідація поля
+        function validateField(field) {
+            const formGroup = field.closest('.form-group');
+            const isRequired = field.hasAttribute('required');
+            const fieldType = field.type;
+            
+            let isValid = true;
+            let errorMessage = '';
+
+            // Перевірка обов'язкових полів
+            if (isRequired && !validators.required(field.value)) {
+                isValid = false;
+                errorMessage = `Будь ласка, заповніть це поле`;
+            }
+            // Перевірка email
+            else if (fieldType === 'email' && field.value && !validators.email(field.value)) {
+                isValid = false;
+                errorMessage = 'Будь ласка, введіть правильну email адресу';
+            }
+            // Перевірка телефону
+            else if (fieldType === 'tel' && field.value && !validators.phone(field.value)) {
+                isValid = false;
+                errorMessage = 'Будь ласка, введіть правильний номер телефону';
+            }
+
+            // Відображення помилки
+            if (isValid) {
+                formGroup.classList.remove('error');
+            } else {
+                formGroup.classList.add('error');
+                formGroup.querySelector('.error-message').textContent = errorMessage;
+            }
+
+            return isValid;
+        }
+
+        // Валідація під час введення
+        form.querySelectorAll('input, textarea, select').forEach(field => {
+            field.addEventListener('blur', () => validateField(field));
+            field.addEventListener('input', () => {
+                if (field.closest('.form-group').classList.contains('error')) {
+                    validateField(field);
+                }
+            });
+        });
+
+        // Відправка форми
+        form.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            // Валідація всіх полів
+            const fields = form.querySelectorAll('input, textarea, select');
+            let isFormValid = true;
+            
+            fields.forEach(field => {
+                if (!validateField(field)) {
+                    isFormValid = false;
+                }
+            });
+
+            if (!isFormValid) {
+                showStatus('Будь ласка, виправте помилки у формі', 'error');
+                return;
+            }
+
+            // Симуляція відправки
+            const submitBtn = form.querySelector('.submit-btn');
+            const originalText = submitBtn.textContent;
+            
+            submitBtn.textContent = 'Відправляємо...';
+            submitBtn.disabled = true;
+
+            try {
+                // Симуляція запиту до сервера
+                await new Promise(resolve => setTimeout(resolve, 2000));
+                
+                // Успішна відправка
+                showStatus('Дякуємо! Ваше повідомлення успішно відправлено. Ми зв\'яжемося з вами найближчим часом.', 'success');
+                form.reset();
+                
+                // Очищення стилів помилок
+                form.querySelectorAll('.form-group').forEach(group => {
+                    group.classList.remove('error');
+                });
+
+            } catch (error) {
+                showStatus('Виникла помилка при відправці. Будь ласка, спробуйте пізніше.', 'error');
+            } finally {
+                submitBtn.textContent = originalText;
+                submitBtn.disabled = false;
+            }
+        });
+
+        function showStatus(message, type) {
+            formStatus.textContent = message;
+            formStatus.className = `form-status ${type}`;
+            formStatus.style.display = 'block';
+            
+            setTimeout(() => {
+                formStatus.style.display = 'none';
+            }, 5000);
+        }
+
+        // Анімації при скролі
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.animationPlayState = 'running';
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.contact-item').forEach(item => {
+            observer.observe(item);
+        });
+
+        // Паралакс ефект для дерева
+        window.addEventListener('scroll', () => {
+            const scrolled = window.pageYOffset;
+            const tree = document.querySelector('.tree-organic');
+            if (tree) {
+                tree.style.transform = `translateY(${scrolled * 0.2}px)`;
+            }
+        });
+
+        // Додаткові інтерактивні ефекти
+        document.querySelectorAll('.contact-item').forEach(item => {
+            item.addEventListener('mouseenter', function() {
+                this.style.transform = 'translateX(15px) scale(1.02)';
+            });
+            
+            item.addEventListener('mouseleave', function() {
+                this.style.transform = 'translateX(10px) scale(1)';
+            });
+        });
+    </script>
+</body>
+</html>

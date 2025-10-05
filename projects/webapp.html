@@ -1,0 +1,666 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DataFlow - Аналітична панель</title>
+    <style>
+        /* Темна тема з акцентами */
+        :root {
+            --bg-primary: #0f172a;
+            --bg-secondary: #1e293b;
+            --bg-accent: #334155;
+            --text-primary: #f8fafc;
+            --text-secondary: #cbd5e1;
+            --accent-cyan: #0891b2;
+            --accent-emerald: #059669;
+            --accent-amber: #d97706;
+            --accent-rose: #e11d48;
+            --border-color: #475569;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', 'Segoe UI', system-ui, sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.5;
+        }
+
+        /* Мінімалістичне CSS дерево №3 */
+        .tree-minimal {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            width: 60px;
+            height: 80px;
+            opacity: 0.3;
+            z-index: 1000;
+        }
+
+        .tree-minimal .trunk {
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            width: 3px;
+            height: 25px;
+            background: var(--text-secondary);
+            transform: translateX(-50%);
+            border-radius: 2px;
+        }
+
+        .tree-minimal .branches {
+            position: absolute;
+            bottom: 20px;
+            left: 50%;
+            width: 40px;
+            height: 40px;
+            transform: translateX(-50%);
+        }
+
+        .tree-minimal .branch {
+            position: absolute;
+            width: 20px;
+            height: 2px;
+            background: var(--accent-cyan);
+            border-radius: 1px;
+            animation: glow 3s ease-in-out infinite;
+        }
+
+        .tree-minimal .branch-1 {
+            top: 15px;
+            left: 5px;
+            transform: rotate(-30deg);
+        }
+
+        .tree-minimal .branch-2 {
+            top: 15px;
+            right: 5px;
+            transform: rotate(30deg);
+            animation-delay: -1s;
+        }
+
+        .tree-minimal .branch-3 {
+            top: 5px;
+            left: 10px;
+            width: 15px;
+            transform: rotate(-15deg);
+            animation-delay: -2s;
+        }
+
+        .tree-minimal .branch-4 {
+            top: 5px;
+            right: 10px;
+            width: 15px;
+            transform: rotate(15deg);
+            animation-delay: -0.5s;
+        }
+
+        @keyframes glow {
+            0%, 100% { opacity: 0.5; transform: scale(1); }
+            50% { opacity: 1; transform: scale(1.05); }
+        }
+
+        /* Layout */
+        .app-container {
+            display: flex;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            width: 250px;
+            background: var(--bg-secondary);
+            border-right: 1px solid var(--border-color);
+            padding: 1.5rem;
+            overflow-y: auto;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--accent-cyan);
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+
+        .nav-section {
+            margin-bottom: 2rem;
+        }
+
+        .nav-title {
+            font-size: 0.75rem;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            letter-spacing: 1px;
+        }
+
+        .nav-item {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 0.75rem;
+            margin-bottom: 0.25rem;
+            border-radius: 8px;
+            color: var(--text-secondary);
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .nav-item:hover,
+        .nav-item.active {
+            background: var(--bg-accent);
+            color: var(--text-primary);
+        }
+
+        .nav-item.active {
+            background: var(--accent-cyan);
+        }
+
+        /* Main content */
+        .main-content {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        /* Header */
+        .header {
+            background: var(--bg-secondary);
+            border-bottom: 1px solid var(--border-color);
+            padding: 1rem 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .header-title {
+            font-size: 1.25rem;
+            font-weight: 600;
+        }
+
+        .header-actions {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+        }
+
+        .btn {
+            padding: 0.5rem 1rem;
+            border: none;
+            border-radius: 6px;
+            font-size: 0.875rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .btn-primary {
+            background: var(--accent-cyan);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #0e7490;
+        }
+
+        /* Dashboard content */
+        .dashboard {
+            flex: 1;
+            padding: 1.5rem;
+            overflow-y: auto;
+            background: var(--bg-primary);
+        }
+
+        /* Stats cards */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .stat-card {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 1.5rem;
+            transition: all 0.2s ease;
+        }
+
+        .stat-card:hover {
+            border-color: var(--accent-cyan);
+            transform: translateY(-2px);
+        }
+
+        .stat-header {
+            display: flex;
+            justify-content: between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .stat-title {
+            font-size: 0.875rem;
+            color: var(--text-secondary);
+            font-weight: 500;
+        }
+
+        .stat-icon {
+            width: 2rem;
+            height: 2rem;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1rem;
+        }
+
+        .stat-icon.cyan { background: rgba(8, 145, 178, 0.2); color: var(--accent-cyan); }
+        .stat-icon.emerald { background: rgba(5, 150, 105, 0.2); color: var(--accent-emerald); }
+        .stat-icon.amber { background: rgba(217, 119, 6, 0.2); color: var(--accent-amber); }
+        .stat-icon.rose { background: rgba(225, 29, 72, 0.2); color: var(--accent-rose); }
+
+        .stat-value {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 0.25rem;
+        }
+
+        .stat-change {
+            font-size: 0.875rem;
+            display: flex;
+            align-items: center;
+            gap: 0.25rem;
+        }
+
+        .stat-change.positive { color: var(--accent-emerald); }
+        .stat-change.negative { color: var(--accent-rose); }
+
+        /* Chart section */
+        .chart-section {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .chart-card {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 1.5rem;
+        }
+
+        .chart-title {
+            font-size: 1.125rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+        }
+
+        .chart-placeholder {
+            height: 200px;
+            background: var(--bg-accent);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-secondary);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .chart-placeholder::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(8, 145, 178, 0.1), transparent);
+            animation: shimmer 2s infinite;
+        }
+
+        @keyframes shimmer {
+            100% { left: 100%; }
+        }
+
+        /* Table */
+        .data-table {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            overflow: hidden;
+        }
+
+        .table-header {
+            padding: 1.5rem;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .table-title {
+            font-size: 1.125rem;
+            font-weight: 600;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            padding: 1rem 1.5rem;
+            text-align: left;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        th {
+            background: var(--bg-accent);
+            color: var(--text-secondary);
+            font-weight: 600;
+            font-size: 0.875rem;
+        }
+
+        td {
+            color: var(--text-primary);
+        }
+
+        tr:hover td {
+            background: var(--bg-accent);
+        }
+
+        .status {
+            padding: 0.25rem 0.75rem;
+            border-radius: 12px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+
+        .status.active {
+            background: rgba(5, 150, 105, 0.2);
+            color: var(--accent-emerald);
+        }
+
+        .status.pending {
+            background: rgba(217, 119, 6, 0.2);
+            color: var(--accent-amber);
+        }
+
+        .status.inactive {
+            background: rgba(225, 29, 72, 0.2);
+            color: var(--accent-rose);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .sidebar {
+                position: fixed;
+                left: -250px;
+                z-index: 1000;
+                transition: left 0.3s ease;
+            }
+
+            .sidebar.open {
+                left: 0;
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .chart-section {
+                grid-template-columns: 1fr;
+            }
+
+            .tree-minimal {
+                width: 40px;
+                height: 60px;
+                top: 10px;
+                right: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Мінімалістичне CSS дерево -->
+    <div class="tree-minimal">
+        <div class="trunk"></div>
+        <div class="branches">
+            <div class="branch branch-1"></div>
+            <div class="branch branch-2"></div>
+            <div class="branch branch-3"></div>
+            <div class="branch branch-4"></div>
+        </div>
+    </div>
+
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="logo">DataFlow</div>
+            
+            <nav>
+                <div class="nav-section">
+                    <div class="nav-title">Головне</div>
+                    <div class="nav-item active">
+                        <span>📊</span>
+                        <span>Дашборд</span>
+                    </div>
+                    <div class="nav-item">
+                        <span>📈</span>
+                        <span>Аналітика</span>
+                    </div>
+                    <div class="nav-item">
+                        <span>👥</span>
+                        <span>Користувачі</span>
+                    </div>
+                </div>
+
+                <div class="nav-section">
+                    <div class="nav-title">Дані</div>
+                    <div class="nav-item">
+                        <span>📋</span>
+                        <span>Звіти</span>
+                    </div>
+                    <div class="nav-item">
+                        <span>🗄️</span>
+                        <span>База даних</span>
+                    </div>
+                    <div class="nav-item">
+                        <span>🔄</span>
+                        <span>Інтеграції</span>
+                    </div>
+                </div>
+
+                <div class="nav-section">
+                    <div class="nav-title">Налаштування</div>
+                    <div class="nav-item">
+                        <span>⚙️</span>
+                        <span>Конфігурація</span>
+                    </div>
+                    <div class="nav-item">
+                        <span>🔒</span>
+                        <span>Безпека</span>
+                    </div>
+                </div>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Header -->
+            <header class="header">
+                <h1 class="header-title">Аналітичний дашборд</h1>
+                <div class="header-actions">
+                    <button class="btn btn-primary">Експорт даних</button>
+                </div>
+            </header>
+
+            <!-- Dashboard -->
+            <div class="dashboard">
+                <!-- Stats Grid -->
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-header">
+                            <div class="stat-title">Активні користувачі</div>
+                            <div class="stat-icon cyan">👤</div>
+                        </div>
+                        <div class="stat-value">2,543</div>
+                        <div class="stat-change positive">
+                            ↗️ +12.5% за місяць
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-header">
+                            <div class="stat-title">Доходи</div>
+                            <div class="stat-icon emerald">💰</div>
+                        </div>
+                        <div class="stat-value">₴45,231</div>
+                        <div class="stat-change positive">
+                            ↗️ +8.2% за місяць
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-header">
+                            <div class="stat-title">Замовлення</div>
+                            <div class="stat-icon amber">📦</div>
+                        </div>
+                        <div class="stat-value">1,246</div>
+                        <div class="stat-change negative">
+                            ↘️ -3.1% за місяць
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-header">
+                            <div class="stat-title">Конверсія</div>
+                            <div class="stat-icon rose">🎯</div>
+                        </div>
+                        <div class="stat-value">3.2%</div>
+                        <div class="stat-change positive">
+                            ↗️ +0.8% за місяць
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Charts -->
+                <div class="chart-section">
+                    <div class="chart-card">
+                        <h3 class="chart-title">Трафік за останні 30 днів</h3>
+                        <div class="chart-placeholder">
+                            📈 Інтерактивний графік (Chart.js)
+                        </div>
+                    </div>
+
+                    <div class="chart-card">
+                        <h3 class="chart-title">Топ регіони</h3>
+                        <div class="chart-placeholder">
+                            🌍 Кругова діаграма
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Data Table -->
+                <div class="data-table">
+                    <div class="table-header">
+                        <h3 class="table-title">Останні транзакції</h3>
+                    </div>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Користувач</th>
+                                <th>Сума</th>
+                                <th>Статус</th>
+                                <th>Дата</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>#2341</td>
+                                <td>Олександр К.</td>
+                                <td>₴1,240</td>
+                                <td><span class="status active">Активний</span></td>
+                                <td>05.10.2024</td>
+                            </tr>
+                            <tr>
+                                <td>#2340</td>
+                                <td>Марія П.</td>
+                                <td>₴845</td>
+                                <td><span class="status pending">Очікує</span></td>
+                                <td>04.10.2024</td>
+                            </tr>
+                            <tr>
+                                <td>#2339</td>
+                                <td>Андрій С.</td>
+                                <td>₴2,100</td>
+                                <td><span class="status active">Активний</span></td>
+                                <td>04.10.2024</td>
+                            </tr>
+                            <tr>
+                                <td>#2338</td>
+                                <td>Катерина М.</td>
+                                <td>₴678</td>
+                                <td><span class="status inactive">Неактивний</span></td>
+                                <td>03.10.2024</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        // Mobile sidebar toggle
+        const sidebar = document.querySelector('.sidebar');
+        
+        // Navigation active state
+        document.querySelectorAll('.nav-item').forEach(item => {
+            item.addEventListener('click', () => {
+                document.querySelector('.nav-item.active')?.classList.remove('active');
+                item.classList.add('active');
+            });
+        });
+
+        // Animate stats on page load
+        window.addEventListener('load', () => {
+            const statValues = document.querySelectorAll('.stat-value');
+            statValues.forEach((stat, index) => {
+                setTimeout(() => {
+                    stat.style.opacity = '0';
+                    stat.style.transform = 'translateY(20px)';
+                    stat.style.transition = 'all 0.6s ease';
+                    
+                    setTimeout(() => {
+                        stat.style.opacity = '1';
+                        stat.style.transform = 'translateY(0)';
+                    }, 100);
+                }, index * 200);
+            });
+        });
+
+        // Table row hover effects
+        document.querySelectorAll('tbody tr').forEach(row => {
+            row.addEventListener('mouseenter', () => {
+                row.style.transform = 'translateX(5px)';
+                row.style.transition = 'transform 0.2s ease';
+            });
+            
+            row.addEventListener('mouseleave', () => {
+                row.style.transform = 'translateX(0)';
+            });
+        });
+    </script>
+</body>
+</html>
