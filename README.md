@@ -81,7 +81,7 @@ git clone [URL_REPOSITORY]
 
 2. Відкрийте `index.html` у браузері
 
-Або перегляньте онлайн: [GitHub Pages посилання]
+Або перегляньте онлайн: [[GitHub Pages посилання]](https://jonylon.github.io/ukrainian-portfolio/)
 
 ## 📁 Структура проекту
 
